@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crown Gadgets</title>
+  <style>
+    /* Google Fonts Import */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #121212;
+      color: #fff;
+    }
+
+    header {
+      background: linear-gradient(90deg, #bfa35a, #836d2d);
+      padding: 25px 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    .banner {
+      background: url('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1400&q=80') center center/cover no-repeat;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 8px #000;
+      margin-bottom: 40px;
+      color: #f1c40f;
+    }
+
+    .products {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: #1f1f1f;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 25px rgba(191, 163, 90, 0.8);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      filter: brightness(0.95);
+      transition: filter 0.3s ease;
+    }
+
+    .product-card:hover .product-img {
+      filter: brightness(1);
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f1c40f;
+      margin: 0 0 10px;
+      user-select: none;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      color: #ccc;
+      margin-bottom: 15px;
+      min-height: 40px;
+      user-select: none;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f39c12;
+      margin-bottom: 15px;
+      user-select: none;
+    }
+
+    .order-btn {
+      background-color: #f1c40f;
+      color: #121212;
+      border: none;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    .order-btn:hover {
+      background-color: #d4ac0d;
+    }
+
+    .order-section {
+      max-width: 450px;
+      margin: 0 auto 60px;
+      background: #1f1f1f;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(191, 163, 90, 0.5);
+    }
+
+    .order-section h2 {
+      text-align: center;
+      color: #f1c40f;
+      margin-bottom: 25px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      resize: none;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid #f1c40f;
+      background-color: #2a2a2a;
+      color: #fff;
+    }
+
+    button[type="submit"] {
+      background-color: #f1c40f;
+      border: none;
+      color: #121212;
+      padding: 15px 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #d4ac0d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 0.9rem;
+      color: #aaa;
+      border-top: 1px solid #333;
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .banner {
+        font-size: 1.5rem;
+        height: 180px;
+      }
+      .product-img {
+        height: 150px;
+      }
+      .order-section {
+        margin: 20px 15px 60px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Crown Gadgets
+</header>
+
+<div class="banner">
+  সেরা গ্যাজেটস, সেরা দামে
+</div>
+
+<section class="products">
+
+  <!-- Product 1 -->
+  <div class="product-card">
+    <img
+      src="https://i.postimg.cc/mD3zvdJM/Galaxy-Light-Projector.jpg"
+      alt="Galaxy Light Projector"
+      class="product-img"
+    />
+    <div class="product-info">
+      <h3 class="product-name">Galaxy Light Projector</h3>
+      <p class="product-desc">রঙিন আলো এবং নক্ষত্রের ছোঁয়া</p>
+      <p class="product-price">৳ ৬০০</p>
+      <button class="order-btn" onclick="alert('অর্ডার করতে আমাদের ফোন করুন: ০০০০০০০')">
+        অর্ডার করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product-card">
+    <img
+      src="https://i.postimg.cc/xdZ8Bw6c/fotor-ai-20250802112745.jpg"
+      alt="3D Crystal Ball Galaxy"
+      class="product-img"
+    />
+    <div class="product-info">
+      <h3 class="product-name">3D Crystal Ball Galaxy</h3>
+      <p class="product-desc">আলোকিত 3D ডিজাইন</p>
+      <p class="product-price">৳ ৬০০</p>
+      <button class="order-btn" onclick="alert('অর্ডার করতে আমাদের ফোন করুন: ০০০০০০০')">
+        অর্ডার করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product-card">
+    <img
+      src="https://i.postimg.cc/J0NhDGMk/Galaxy-Crystal-Ball-Night-Light-3-D-USB-LED-Moon-Lamp-Planet-Lamp-for-Home-Decor-Gift-for-Festival.jpg"
+      alt="Galaxy Crystal Ball Night Light"
+      class="product-img"
+    />
+    <div class="product-info">
+      <h3 class="product-name">Galaxy Crystal Ball Night Light</h3>
+      <p class="product-desc">মহাকাশের অনুপ্রেরণা থেকে তৈরি</p>
+      <p class="product-price">৳ ৬৫০</p>
+      <button class="order-btn" onclick="alert('অর্ডার করতে আমাদের ফোন করুন: ০০০০০০০')">
+        অর্ডার করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product-card">
+    <img
+      src="https://i.postimg.cc/26pmQrHF/Essential-Oil-Diffusers-Large-Room-Funny-Jellyfish-Mist-Watch-The-Video-YJY-550ml-Aromatherapy.jpg"
+      alt="Jellyfish Essential Oil Diffuser"
+      class="product-img"
+    />
+    <div class="product-info">
+      <h3 class="product-name">Jellyfish Essential Oil Diffuser</h3>
+      <p class="product-desc">মজার ডিজাইন ও আরামদায়ক সুবাস</p>
+      <p class="product-price">৳ ৫০০</p>
+      <button class="order-btn" onclick="alert('অর্ডার করতে আমাদের ফোন করুন: ০০০০০০০')">
+        অর্ডার করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product-card">
+    <img
+      src="https://i.postimg.cc/T3FXxTXM/G-Shaped-Rgb-Light-Table-Lamp-With-Wireless-removebg-preview.png"
+      alt="G Shaped RGB Light Table Lamp"
+      class="product-img"
+    />
+    <div class="product-info">
+      <h3 class="product-name">G Shaped RGB Light Table Lamp</h3>
+      <p class="product-desc">রঙিন আলো এবং ওয়্যারলেস চার্জার</p>
+      <p class="product-price">৳ ৮৫০</p>
+      <button class="order-btn" onclick="alert('অর্ডার করতে আমাদের ফোন করুন: ০০০০০০০')">
+        অর্ডার করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product-card">
+    <img
+      src="https://i.postimg.cc/vH2J7GTg/e1209e47-2422-4370-aead-404acdadfd9d.jpg"
+      alt="Book Lamp Rechargeable LED"
+      class="product-img"
+    />
+    <div class="product-info">
+      <h3 class="product-name">Book Lamp (Rechargeable LED)</h3>
+      <p class="product-desc">পাঠার জন্য আদর্শ আলো</p>
+      <p class="product-price">৳ ৪৫০</p>
+      <button class="order-btn" onclick="alert('অর্ডার করতে আমাদের ফোন করুন: ০০০০০০০')">
+        অর্ডার করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="product-card">
+    <img
+      src="https://i.postimg.cc/6QnFNR0n/Bathed-in-a-soft-otherworldly-glow-this-mystical.jpg"
+      alt="3D Crystal Ball Solar System"
+      class="product-img"
+    />
+    <div class="product-info">
+      <h3 class="product-name">3D Crystal Ball Solar System (সৌরজগৎ)</h3>
+      <p class="product-desc">সৌরজগতের অনুপ্রেরণায় 3D ক্রিস্টাল বল ল্যাম্প</p>
+      <p class="product-price">৳ ১,০০০</p>
+      <button class="order-btn" onclick="alert('অর্ডার করতে আমাদের ফোন করুন: ০০০০০০০')">
+        অর্ডার করুন
+      </button>
+    </div>
+  </div>
+
+</section>
+
+<section class="order-section">
+  <h2>অর্ডার করুন</h2>
+  <form onsubmit="event.preventDefault(); alert('অর্ডার রিসিভ হয়েছে! আমরা শীঘ্রই যোগাযোগ করবো।'); this.reset();">
+    <input type="text" placeholder="আপনার নাম" required />
+    <input type="tel" placeholder="মোবাইল নম্বর" required pattern="[০-৯]{11}" title="১১ অংকের মোবাইল নম্বর লিখুন" />
+    <textarea rows="3" placeholder="ঠিকানা" required></textarea>
+    <button type="submit">অর্ডার পাঠান</button>
+  </form>
+</section>
+
+<footer>
+  যোগাযোগ: ০০০০০০০ | ইমেইল: info@crowngadgets.com
+</footer>
+
+</body>
+</html>
